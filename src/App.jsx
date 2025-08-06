@@ -10,8 +10,8 @@ function App() {
   const [name, setName] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
   const [events, setEvents] = useState([]);
-  const [addEvent, setAddEvent] = useState([]);
-  const [addOrganizer, setAddOrganizer] = useState([]);
+  const [addEvent, setAddEvent] = useState("");
+  const [addOrganizer, setAddOrganizer] = useState("");
 
   const handleCheckIn = () => {
     if (name.length === 0) return toast.error("Please enter valid data!");
@@ -19,6 +19,7 @@ function App() {
     setName("");
     setCurrentUser(name);
   };
+
   const handleEvents = () => {
     try {
       if (addEvent.length === 0 || addOrganizer.length === 0) {
@@ -43,7 +44,7 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/visitor_app">
       <Routes>
         <Route
           path="/event"
@@ -74,7 +75,6 @@ function App() {
         />
       </Routes>
       <ToastContainer position="top-center" autoClose={4000} />
-
     </BrowserRouter>
   );
 }

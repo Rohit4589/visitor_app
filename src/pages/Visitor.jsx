@@ -47,7 +47,7 @@ export default function Visitor({
         </div>
       )}
 
-      {addvisitor.length !== 0 && (
+      {addvisitor.length > 0 && (
         <div className="mt-4">
           <h5 className={styles.subheading}>Visitors List:</h5>
           <ul className="list-group">
@@ -60,7 +60,7 @@ export default function Visitor({
         </div>
       )}
 
-      {events.length !== 0 && (
+      {events.length > 0 && (
         <div className="mt-4">
           <h5 className={styles.subheading}>Events and Organizers:</h5>
           {events.map((event, index) => (
